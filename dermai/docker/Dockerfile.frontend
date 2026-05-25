@@ -1,0 +1,38 @@
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Copy package management files and install dependencies
+COPY frontend/package*.json ./
+RUN npm ci
+
+# Copy full frontend source code
+COPY frontend/ .
+
+# Disable Next.js telemetry during build
+ENV NEXT_TELEMETRY_DISABLED=1
+
+# Build the application
+RUN npm run build
+
+# Stage 2: Runner
+FROM node:20-alpine AS runner
+
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+
+# Use standalone folder to only copy essential files
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+COPY --from=builder /app/public ./public
+
+EXPOSE 3000
+
+# Set dynamic port for Next.js
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
+
+# Start optimized server
+CMD ["node", "server.js"]

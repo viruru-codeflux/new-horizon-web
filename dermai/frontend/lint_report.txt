@@ -1,0 +1,157 @@
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\(dashboard)\appointments\[doctorId]\page.tsx
+    3:27  warning  'useEffect' is defined but never used                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+   11:6   warning  'DoctorDetails' is defined but never used                                                                                                                                                                                                                                                @typescript-eslint/no-unused-vars
+   88:24  error    React Hook "React.useMemo" is called conditionally. React Hooks must be called in the exact same order in every component render. Did you accidentally call a React Hook after an early return?                                                                                          react-hooks/rules-of-hooks
+  122:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\(dashboard)\appointments\my\page.tsx
+    3:27  warning  'useEffect' is defined but never used                            @typescript-eslint/no-unused-vars
+    5:43  warning  'User' is defined but never used                                 @typescript-eslint/no-unused-vars
+    5:49  warning  'XCircle' is defined but never used                              @typescript-eslint/no-unused-vars
+    5:58  warning  'CheckCircle' is defined but never used                          @typescript-eslint/no-unused-vars
+    5:71  warning  'Activity' is defined but never used                             @typescript-eslint/no-unused-vars
+   10:6   warning  'Appointment' is defined but never used                          @typescript-eslint/no-unused-vars
+  140:25  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  140:38  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  173:51  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\(dashboard)\appointments\page.tsx
+    3:27  warning  'useEffect' is defined but never used                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+   10:6   warning  'Doctor' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+  145:23  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  204:26  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+  204:72  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+  204:81  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\(dashboard)\dashboard\page.tsx
+   34:9   warning  'isLoading' is assigned a value but never used                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+   49:17  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+   49:24  error    `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`                                                                                                                                                                                                                          react/no-unescaped-entities
+  131:27  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\(dashboard)\history\page.tsx
+    5:20  warning  'HistoryEntry' is defined but never used                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+   91:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  137:31  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\(doctor)\doc-dashboard\page.tsx
+  150:42  warning  'i' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\(doctor)\doctor\availability\page.tsx
+  42:14  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\(doctor)\doctor\page.tsx
+  37:46  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  64:64  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\(doctor)\doctor\patients\page.tsx
+  24:14  warning  'err' is defined but never used                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+  44:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\(doctor)\feedback\page.tsx
+  6:11  warning  'PatientAnalysis' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\(doctor)\patients\page.tsx
+  132:23  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\(public)\page.tsx
+  100:78  error  Unexpected any. Specify a different type                                                                                                             @typescript-eslint/no-explicit-any
+  378:25  error  React Hook "useRef" cannot be called inside a callback. React Hooks must be called in a React function component or a custom React Hook function     react-hooks/rules-of-hooks
+  379:28  error  React Hook "useInView" cannot be called inside a callback. React Hooks must be called in a React function component or a custom React Hook function  react-hooks/rules-of-hooks
+  423:25  error  React Hook "useRef" cannot be called inside a callback. React Hooks must be called in a React function component or a custom React Hook function     react-hooks/rules-of-hooks
+  424:28  error  React Hook "useInView" cannot be called inside a callback. React Hooks must be called in a React function component or a custom React Hook function  react-hooks/rules-of-hooks
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\admin\dashboard\page.tsx
+  83:14  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\admin\login\page.tsx
+  4:10  warning  'motion' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\doctor\login\page.tsx
+  4:10  warning  'motion' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\layout.tsx
+  39:9  warning  Custom fonts not added in `pages/_document.js` will only load for a single page. This is discouraged. See: https://nextjs.org/docs/messages/no-page-custom-font  @next/next/no-page-custom-font
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\login\page.tsx
+   95:19  error  Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  125:19  error  Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  153:19  error  Unexpected any. Specify a different type                         @typescript-eslint/no-explicit-any
+  392:21  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+  557:49  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\app\register\page.tsx
+  55:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\components\analysis\AnalysisProgress.tsx
+  41:9  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\components\analysis\ImageUploadZone.tsx
+  34:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\components\auth\OtpInput.tsx
+   87:11  warning  'hasFocus' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 @typescript-eslint/no-unused-vars
+  135:21  error    Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\components\auth\OtpInput.tsx:135:21
+  133 |       `}</style>
+  134 |       <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
+> 135 |         {digits.map((digit, index) => (
+      |                     ^^^^^^^^^^^^^^^^^^^
+> 136 |           <input
+      | ^^^^^^^^^^^^^^^^
+> 137 |             key={index}
+      ΓÇª
+      | ^^^^^^^^^^^^^^^^
+> 151 |           />
+      | ^^^^^^^^^^^^^^^^
+> 152 |         ))}
+      | ^^^^^^^^^^ Cannot access ref value during render
+  153 |       </div>
+  154 |     </>
+  155 |   );  react-hooks/refs
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\components\layout\Sidebar.tsx
+  11:6  warning  React Hook useEffect has missing dependencies: 'fetchUser' and 'user'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\components\layout\TopNavbar.tsx
+  31:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\components\layout\TopNavbar.tsx:31:5
+  29 |   // Close mobile menu on route change
+  30 |   useEffect(() => {
+> 31 |     setMobileOpen(false);
+     |     ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  32 |   }, [pathname]);
+  33 |
+  34 |   const dashboardHref =  react-hooks/set-state-in-effect
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\components\results\ABCDECard.tsx
+  38:70  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  39:50  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\components\results\GradCAMViewer.tsx
+   26:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+   42:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+   49:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  108:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  111:19  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\components\results\NextStepsGuide.tsx
+  28:51  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  30:53  warning  'uncertainty' is defined but never used   @typescript-eslint/no-unused-vars
+
+C:\Users\Dell\Downloads\New Horizon\dermai\frontend\src\lib\auth.ts
+  18:11  warning  'get' is defined but never used  @typescript-eslint/no-unused-vars
+
+Γ£û 65 problems (27 errors, 38 warnings)
+

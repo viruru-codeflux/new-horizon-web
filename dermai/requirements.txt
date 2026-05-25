@@ -1,0 +1,90 @@
+# ============================================================
+# DermAI — Requirements
+# Python 3.10+ | CUDA 11.8+ recommended for GPU training
+# ============================================================
+
+# --- Core ML Framework ---
+torch==2.1.0
+torchvision==0.16.0
+torchaudio==2.1.0
+pytorch-lightning==2.1.0
+torchmetrics==1.2.0
+
+# --- Model Zoo & Architectures ---
+timm>=0.9.2
+segmentation-models-pytorch==0.3.3
+transformers==4.36.0
+
+# --- Data & Augmentation ---
+albumentations==1.3.1
+opencv-python-headless==4.8.1.78
+Pillow==10.1.0
+scikit-image==0.22.0
+imagehash==4.3.1
+
+# --- Experiment Tracking & HPO ---
+wandb==0.16.1
+optuna==3.4.0
+mlflow==2.9.1
+
+# --- Configuration Management ---
+hydra-core==1.3.2
+omegaconf==2.3.0
+
+# --- Data Versioning & Pipeline ---
+dvc==3.30.1
+
+# --- API & Serving ---
+fastapi>=0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+pydantic>=2.6.0
+slowapi==0.1.9
+supabase==2.3.1
+
+# --- Data Processing ---
+pandas==2.1.4
+numpy==1.26.2
+scipy==1.11.4
+scikit-learn==1.3.2
+
+# --- Visualization ---
+matplotlib==3.8.2
+seaborn==0.13.0
+plotly==5.18.0
+
+# --- Explainability ---
+grad-cam==1.5.0
+captum==0.7.0
+shap==0.44.0
+
+# --- Medical Image Processing ---
+pydicom==2.4.3
+nibabel==5.2.0
+
+# --- Uncertainty Quantification ---
+uncertainty-toolbox==0.1.1
+
+# --- Testing ---
+pytest==7.4.3
+pytest-cov==4.1.0
+pytest-mock==3.12.0
+
+# --- Code Quality ---
+ruff==0.1.8
+black==23.12.0
+mypy==1.7.1
+pre-commit==3.6.0
+
+# --- Utilities ---
+tqdm==4.66.1
+rich==13.7.0
+click==8.1.7
+python-dotenv==1.0.0
+requests==2.31.0
+aiohttp==3.9.1
+tenacity==8.2.3
+loguru==0.7.2
+pyyaml==6.0.1
+joblib==1.3.2
+reportlab==4.0.7

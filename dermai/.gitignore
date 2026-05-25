@@ -1,0 +1,92 @@
+# ============================================================
+# DermAI .gitignore — ML Project
+# ============================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# --- Virtual Environments ---
+venv/
+.venv/
+env/
+venv_new/
+.env
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- Data (large files — use DVC) ---
+data/raw/
+data/processed/
+*.h5
+*.hdf5
+*.tar.gz
+*.zip
+*.tar
+
+# --- Model Weights & Checkpoints ---
+*.pt
+*.pth
+*.ckpt
+*.keras
+*.safetensors
+*.onnx
+*.tflite
+checkpoints/
+model_weights/
+
+# --- Experiment Tracking ---
+wandb/
+mlruns/
+outputs/
+multirun/
+.hydra/
+
+# --- DVC ---
+*.dvc
+.dvc/tmp/
+.dvc/cache/
+
+# --- Reports & Generated ---
+reports/
+*.png
+*.jpg
+*.jpeg
+!docs/**/*.png
+!docs/**/*.jpg
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+*.nbconvert.*
+
+# --- Docker ---
+*.log
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Secrets ---
+.env
+*.pem
+*.key
+
+# --- Misc ---
+.gsd_init_output.json
+.gsd_init_output_utf8.json
+.planning/

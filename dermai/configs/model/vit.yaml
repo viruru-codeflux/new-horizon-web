@@ -1,0 +1,18 @@
+# Vision Transformer model configuration
+# Overrides base_config.yaml model section
+
+backbone: vit_base_patch16_224
+num_classes: 24
+pretrained: true
+dropout: 0.1
+label_smoothing: 0.1
+freeze_backbone_epochs: 3
+
+# ViT-specific
+patch_size: 16
+embed_dim: 768
+num_heads: 12
+num_layers: 12
+mlp_ratio: 4.0
+qkv_bias: true
+use_cls_token: true

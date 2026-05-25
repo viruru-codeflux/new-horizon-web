@@ -1,0 +1,15 @@
+# EfficientNet model configuration
+# Overrides base_config.yaml model section
+
+backbone: efficientnet_b4
+num_classes: 24
+pretrained: true
+dropout: 0.3
+label_smoothing: 0.1
+freeze_backbone_epochs: 5
+
+# EfficientNet-specific
+variant: b4  # b0, b1, b2, b3, b4, b5, b6, b7
+in_features: 1792  # EfficientNet-B4 feature dim
+classifier_hidden: 512
+use_gem_pooling: true  # Generalized Mean Pooling

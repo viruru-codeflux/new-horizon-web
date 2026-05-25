@@ -1,0 +1,187 @@
+# ============================================================
+# DermAI — Base Configuration (Hydra)
+# Override any value via CLI: python train.py training.lr=0.001
+# ============================================================
+
+defaults:
+  - model: efficientnet
+  - data: default
+  - _self_
+
+# --- Project ---
+project:
+  name: dermai
+  version: "0.1.0"
+  seed: 42
+  deterministic: true
+
+# --- Model ---
+model:
+  backbone: efficientnet_b4
+  num_classes: 24
+  pretrained: true
+  dropout: 0.3
+  label_smoothing: 0.1
+  freeze_backbone_epochs: 5  # Freeze backbone for first N epochs
+
+# --- Training ---
+training:
+  lr: 0.0001
+  min_lr: 1.0e-7
+  weight_decay: 0.01
+  batch_size: 32
+  max_epochs: 100
+  accumulate_grad_batches: 2
+  gradient_clip_val: 1.0
+  precision: 16  # Mixed precision (16-bit)
+  num_workers: 8
+  pin_memory: true
+
+  # --- Optimizer ---
+  optimizer: adamw
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+
+  # --- Scheduler ---
+  scheduler: cosine_annealing_warm_restarts
+  warmup_epochs: 5
+  T_0: 10
+  T_mult: 2
+
+  # --- Early Stopping ---
+  early_stopping:
+    monitor: val_auroc
+    patience: 15
+    mode: max
+    min_delta: 0.001
+
+  # --- Checkpointing ---
+  checkpoint:
+    monitor: val_auroc
+    mode: max
+    save_top_k: 3
+    save_last: true
+    filename: "dermai-{epoch:02d}-{val_auroc:.4f}"
+
+# --- Data ---
+data:
+  img_size: 224
+  in_channels: 3
+  normalize:
+    mean: [0.485, 0.456, 0.406]  # ImageNet
+    std: [0.229, 0.224, 0.225]
+
+  # --- Splits ---
+  train_csv: data/splits/train.csv
+  val_csv: data/splits/val.csv
+  test_csv: data/splits/test.csv
+
+  # --- Class Weights ---
+  use_class_weights: true
+  class_weight_method: inverse_frequency  # inverse_frequency | effective_number | focal
+
+  # --- Sampling ---
+  sampler: weighted_random  # weighted_random | oversampling | none
+
+# --- Augmentation ---
+augmentation:
+  train:
+    horizontal_flip: 0.5
+    vertical_flip: 0.3
+    random_rotation: 30
+    color_jitter:
+      brightness: 0.2
+      contrast: 0.2
+      saturation: 0.2
+      hue: 0.1
+    random_resized_crop:
+      scale: [0.8, 1.0]
+      ratio: [0.9, 1.1]
+    coarse_dropout:
+      max_holes: 8
+      max_height: 32
+      max_width: 32
+      fill_value: 0
+      p: 0.3
+    elastic_transform:
+      alpha: 50
+      sigma: 5
+      p: 0.2
+    grid_distortion:
+      num_steps: 5
+      distort_limit: 0.3
+      p: 0.2
+    normalize: true
+    random_erasing: 0.25
+  val:
+    normalize: true
+  test:
+    normalize: true
+    tta: false  # Test-time augmentation
+
+# --- Loss ---
+loss:
+  name: focal_loss  # cross_entropy | focal_loss | label_smoothing_ce
+  focal_alpha: null  # Auto-compute from class weights
+  focal_gamma: 2.0
+
+# --- Evaluation ---
+evaluation:
+  metrics:
+    - accuracy
+    - balanced_accuracy
+    - auroc
+    - f1_macro
+    - f1_weighted
+    - precision_macro
+    - recall_macro
+    - cohen_kappa
+    - confusion_matrix
+    - per_class_auroc
+  fairness:
+    enabled: true
+    sensitive_attribute: fitzpatrick_type
+    metrics:
+      - equalized_odds
+      - demographic_parity
+      - calibration_by_group
+
+# --- Explainability ---
+explainability:
+  grad_cam:
+    enabled: true
+    target_layers: ["model.features.8"]  # Last conv layer
+    num_samples: 50
+  attention_maps:
+    enabled: true  # For ViT only
+
+# --- Uncertainty ---
+uncertainty:
+  mc_dropout:
+    enabled: true
+    num_forward_passes: 30
+    dropout_rate: 0.3
+  conformal_prediction:
+    enabled: true
+    alpha: 0.1  # 90% coverage
+  temperature_scaling:
+    enabled: true
+
+# --- Experiment Tracking ---
+tracking:
+  wandb:
+    enabled: true
+    project: dermai
+    tags: ["v0.1", "baseline"]
+    log_model: true
+    log_freq: 50  # Log every N batches
+  mlflow:
+    enabled: false
+    tracking_uri: ${oc.env:MLFLOW_TRACKING_URI,http://localhost:5000}
+
+# --- Paths ---
+paths:
+  data_dir: data
+  checkpoint_dir: checkpoints
+  log_dir: logs
+  output_dir: outputs

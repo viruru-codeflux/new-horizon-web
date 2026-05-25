@@ -1,0 +1,137 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel>=0.41.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "dermai"
+version = "0.1.0"
+description = "Production-grade AI system for classifying 24+ skin diseases from images"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "DermAI Team", email = "team@dermai.dev"},
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ============================================================
+# Ruff — Fast Python linter & formatter
+# ============================================================
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+    "ANN",  # flake8-annotations
+    "S",    # flake8-bandit (security)
+    "C4",   # flake8-comprehensions
+    "DTZ",  # flake8-datetimez
+    "RUF",  # Ruff-specific rules
+]
+ignore = [
+    "ANN101",  # missing type annotation for self
+    "ANN102",  # missing type annotation for cls
+    "ANN401",  # dynamically typed expressions (typing.Any)
+    "S101",    # assert usage (needed for tests)
+    "E501",    # line too long (handled by formatter)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["data", "models", "training", "evaluation", "preprocessing", "explainability", "uncertainty", "utils"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["ANN", "S101"]
+"notebooks/**/*.py" = ["ANN", "E402"]
+"scripts/**/*.py" = ["ANN"]
+
+# ============================================================
+# Black — Code formatter
+# ============================================================
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+# ============================================================
+# MyPy — Static type checker
+# ============================================================
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+show_error_codes = true
+namespace_packages = true
+
+[[tool.mypy.overrides]]
+module = [
+    "albumentations.*",
+    "cv2.*",
+    "grad_cam.*",
+    "timm.*",
+    "wandb.*",
+    "optuna.*",
+    "mlflow.*",
+    "torchmetrics.*",
+    "pytorch_lightning.*",
+    "imagehash.*",
+    "captum.*",
+    "shap.*",
+    "pydicom.*",
+    "nibabel.*",
+]
+ignore_missing_imports = true
+
+# ============================================================
+# Pytest — Testing
+# ============================================================
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--tb=short",
+    "--cov=src",
+    "--cov-report=term-missing",
+    "--cov-report=html:reports/coverage",
+    "--strict-markers",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "gpu: marks tests that require GPU",
+    "integration: marks integration tests",
+]
+
+# ============================================================
+# Coverage
+# ============================================================
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*", "notebooks/*", "scripts/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if __name__ == .__main__.",
+    "raise NotImplementedError",
+    "pass",
+    "except ImportError",
+]
